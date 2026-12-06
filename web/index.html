@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ef">
+  <title>Grocery Receipts</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#ledger" class="brand">
+        <span class="icon icon-receipt" aria-hidden="true"></span>
+        Grocery Receipts
+      </a>
+      <nav aria-label="Main navigation">
+        <a class="button primary" href="#scan"><span aria-hidden="true">+</span> Scan receipt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dashboard" id="ledger">
+    <section class="overview" aria-labelledby="overview-heading">
+      <div class="month-controls" aria-label="Browse by month">
+        <button id="previous-month" type="button" class="icon-button" aria-label="Previous month"><span aria-hidden="true">‹</span></button>
+        <button id="current-month" type="button" class="month-jump" title="Return to the current month">This month</button>
+        <button id="next-month" type="button" class="icon-button" aria-label="Next month"><span aria-hidden="true">›</span></button>
+      </div>
+      <div class="overview-copy">
+        <h1 id="overview-heading">Grocery spending</h1>
+        <span id="range-label" class="period-label">This month</span>
+        <strong id="range-total" class="hero-amount">—</strong>
+        <span id="receipt-count" class="receipt-count"></span>
+      </div>
+      <div id="current-month-comparison" class="current-month-comparison">
+        <span id="month-label">Current month</span>
+        <strong id="month-total">—</strong>
+      </div>
+    </section>
+
+    <section class="history" aria-labelledby="history-heading">
+      <div class="section-bar">
+        <h2 id="history-heading" tabindex="-1">Receipt history</h2>
+        <details class="date-filter">
+          <summary>Filter dates</summary>
+          <form id="filters" class="fields">
+            <label>From <input id="start" type="date"></label>
+            <label>To <input id="end" type="date"></label>
+            <button type="submit" class="primary">Apply dates</button>
+            <button id="clear" type="button" class="secondary">All dates</button>
+          </form>
+        </details>
+      </div>
+      <div class="selection-bar">
+        <button id="delete-selected" type="button" class="danger" disabled>Delete selected</button>
+        <p id="delete-status" class="status" role="status"></p>
+        <p id="edit-status" class="status" role="status"></p>
+      </div>
+      <p id="history-status" class="status history-status" role="status"></p>
+      <div id="history" class="day-list"></div>
+    </section>
+
+    <section class="scanner panel" id="scan" aria-labelledby="upload-heading">
+      <div class="scanner-heading">
+        <span class="icon icon-scan" aria-hidden="true"></span>
+        <div>
+          <h2 id="upload-heading">Scan receipts</h2>
+          <p>Upload an upright portrait photo, or enter items by hand.</p>
+        </div>
+      </div>
+
+      <form id="upload-form">
+        <label class="upload-zone" for="images">
+          <span class="upload-arrow" aria-hidden="true">↑</span>
+          <strong id="file-caption">Choose receipt images</strong>
+          <small>JPG, PNG or WebP · multiple images supported</small>
+        </label>
+        <input class="visually-hidden" id="images" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
+        <button id="scan-button" type="submit" class="primary scan-submit">Scan selected images</button>
+      </form>
+      <button id="manual-add" type="button" class="secondary scan-submit">Add manually</button>
+      <p id="scan-status" class="status" role="status"></p>
+
+      <form id="review" hidden>
+        <h3 id="receipt-name"></h3>
+        <p id="review-instructions">Check the date, final prices and amount paid before saving.</p>
+        <p id="scan-warning" class="scan-warning" role="status" hidden></p>
+        <details id="receipt-preview" class="ocr-text" hidden>
+          <summary>View original receipt photo</summary>
+          <img id="receipt-photo" alt="Original receipt selected for this scan">
+        </details>
+        <div class="fields review-fields">
+          <label>Purchase date <input id="purchase-date" type="date" required></label>
+          <label>Amount paid (€) <input id="paid" type="number" min="0" max="1000000" step="0.01" required></label>
+        </div>
+        <table class="review-table">
+          <thead><tr><th scope="col">Item</th><th scope="col">Price (€)</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+          <tbody id="draft-items"></tbody>
+        </table>
+        <p id="items-total" class="status"></p>
+        <details id="ocr-details" class="ocr-text">
+          <summary>View detected text</summary>
+          <pre id="raw-text"></pre>
+        </details>
+        <div class="actions">
+          <button type="button" id="add-item" class="secondary">Add item</button>
+          <button type="button" id="use-item-total" class="secondary">Use item sum</button>
+        </div>
+        <div class="actions review-actions">
+          <button type="button" id="skip" class="secondary">Skip receipt</button>
+          <button type="submit" id="save-button" class="primary">Save receipt</button>
+        </div>
+        <p id="review-status" class="status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="edit-dialog" class="panel edit-dialog" aria-labelledby="edit-heading">
+    <h2 id="edit-heading">Edit saved receipt</h2>
+  </dialog>
+
+  <template id="item-row">
+    <tr>
+      <td><input aria-label="Item name" class="name" type="text" maxlength="200" required></td>
+      <td><input aria-label="Final item price in euros" class="price" type="number" min="0" max="1000000" step="0.01" required></td>
+      <td><button type="button" class="remove icon-button" aria-label="Remove item" title="Remove item">×</button></td>
+    </tr>
+  </template>
+</body>
+</html>
