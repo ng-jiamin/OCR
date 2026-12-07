@@ -18,7 +18,7 @@ app.config["MAX_CONTENT_LENGTH"] = 12 * 1024 * 1024
 app.config["RECEIPT_DB"] = Path(
     os.getenv("LOCALAPPDATA") or Path.home()
 ) / "GroceryReceipts" / "receipts.sqlite3"
-LIVE_SERVER_ORIGINS = {"http://127.0.0.1:5500", "http://localhost:5500", "http://192.168.254.19:5500"}
+LIVE_SERVER_ORIGINS = {"http://127.0.0.1:5500", "http://localhost:5000", "http://192.168.254.19:5500"}
 reader_lock = Lock()
 reader = None
 RECEIPT_MARKER = re.compile(
